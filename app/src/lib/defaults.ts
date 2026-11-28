@@ -233,6 +233,37 @@ export const DEFAULT_RECIPES: Recipe[] = [
     updated_at: 0,
   },
   {
+    // marthastewart.com/338185/basic-pancakes (12–15 pancakes, 4 servings)
+    id: '8769fad6-214b-4fa6-ae0e-04dbe79b9d9a',
+    name: 'Basic Pancakes',
+    ingredients: [
+      '120g all-purpose flour',
+      '25g granulated sugar',
+      '8g baking powder',
+      '3g salt',
+      '227g milk',
+      '28g unsalted butter, melted (or vegetable oil)',
+      '1 large egg',
+      '12g vegetable oil, for the pan',
+      'Butter, maple syrup and other toppings (icing sugar, honey, jam, whipped cream, fruit)',
+    ],
+    steps: [
+      'Heat the oven to 95°C and have a baking sheet or heatproof platter ready to keep pancakes warm.',
+      'In a small bowl, whisk the flour, sugar, baking powder and salt.',
+      'In a medium bowl, whisk the milk, melted butter (or oil) and egg.',
+      'Add the dry ingredients to the milk mixture and whisk until just moistened. Don\'t overmix; a few small lumps are fine.',
+      'Heat a large skillet (nonstick or cast-iron) or griddle over medium. Wipe it with a folded paper towel moistened with oil.',
+      'For each pancake, spoon in about 30–45g batter (2–3 tablespoons) and spread it into a round with the back of the spoon; 2–3 fit in a large skillet.',
+      'Cook until bubbles form on the surface and a few burst, 1–2 minutes. Flip quickly and gently with a thin, broad spatula and cook until browned underneath, 1–2 minutes more (the second side is quicker).',
+      'Keep cooked pancakes warm in the oven, loosely covered with foil, while you cook the rest, re-oiling the pan as needed. Serve warm with toppings.',
+      'Leftovers: cool completely, then refrigerate for a few days or freeze, separated with parchment. Reheat in a 175°C oven (6–10 minutes from frozen) or in the toaster.',
+      'Buttermilk variation: add 3g baking soda to the dry mix and use low-fat buttermilk instead of the milk.',
+      'Yogurt variation: add 3g baking soda to the dry mix and replace the milk with 151g plain low-fat yogurt plus 76g milk.',
+      'Wholegrain yogurt variation: replace the flour with 57g whole-wheat flour, 35g cornmeal and 28g wheat germ, add 3g baking soda, and replace the milk with 151g plain low-fat yogurt plus 76g milk.',
+    ],
+    updated_at: 0,
+  },
+  {
     // sallysbakingaddiction.com/scones-recipe (8 large or 16 small)
     id: 'c583a941-6b58-4648-a296-fd570ecdd8a8',
     name: 'Scones',
