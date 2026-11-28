@@ -233,6 +233,33 @@ export const DEFAULT_RECIPES: Recipe[] = [
     updated_at: 0,
   },
   {
+    // sallysbakingaddiction.com/scones-recipe (8 large or 16 small)
+    id: 'c583a941-6b58-4648-a296-fd570ecdd8a8',
+    name: 'Scones',
+    ingredients: [
+      '250g all-purpose flour, plus more for hands and work surface',
+      '100g granulated sugar',
+      '3g salt',
+      '10g baking powder',
+      '113g unsalted butter, frozen',
+      '113g heavy cream or buttermilk, plus 28g for brushing',
+      '1 large egg',
+      '7g pure vanilla extract',
+      '170g add-ins: chocolate chips, berries, fruit (170–255g) or chopped nuts (113–170g)',
+      'Coarse sugar, for topping (optional)',
+    ],
+    steps: [
+      'Whisk the flour, sugar, salt and baking powder in a large bowl. Grate in the frozen butter on a box grater and work it in with a pastry cutter, forks or fingers until it looks like pea-sized crumbs. Chill while you mix the wet ingredients. (For chocolate chip scones, try adding 1 tsp cinnamon with the flour.)',
+      'Whisk the 113g cream, the egg and vanilla. Drizzle over the flour mixture, add the add-ins (frozen fruit straight from the freezer; peel apples, peaches or pears), and mix until everything is moistened.',
+      'Triangle scones: turn the dough onto the counter and, with floured hands, work it into a ball. It will be sticky; add a little flour if too sticky, or 1–2 tbsp more cream if too dry. Press into a 20cm disc and cut into 8 wedges (or two 13cm discs cut into 8 each for small scones). Drop scones: keep mixing in the bowl until it comes together, then drop about 1/4 cup portions 8cm apart on a lined sheet (makes 10–12).',
+      'Brush with the remaining cream and sprinkle with coarse sugar if you like.',
+      'Refrigerate the scones on a plate or lined sheet for at least 15 minutes, so they don\'t over-spread. Meanwhile, heat the oven to 204°C and line a large baking sheet (two for small or drop scones).',
+      'Arrange the scones 5–8cm apart and bake 18–26 minutes, until golden around the edges and lightly browned on top (large ones need close to 25; small ones 18–20). If they spread a lot, press them back into shape with a spatula. Cool a few minutes, then ice or dust with icing sugar if you like.',
+      'Keeps 2 days at room temperature or 5 in the fridge. Unbaked wedges can be frozen and baked from frozen (add a few minutes), or refrigerated overnight after brushing.',
+    ],
+    updated_at: 0,
+  },
+  {
     // moribyan.com/raising-canes-texas-toast
     id: '07a06b2f-e31d-4a0d-9a16-d912ccfb7ca6',
     name: 'Texas Toast Rolls',
