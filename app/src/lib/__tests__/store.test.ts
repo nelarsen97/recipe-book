@@ -220,9 +220,10 @@ describe('ensureSeeded', () => {
   });
 
   it('seeds defaults added after an install that used the old one-shot flag', async () => {
-    const AsyncStorage = require('@react-native-async-storage/async-storage').default;
+    const AsyncStorage = require('@react-native-async-storage/async-storage');
+    const storage = AsyncStorage.default ?? AsyncStorage;
     const { DEFAULT_RECIPES } = require('@/lib/defaults');
-    await AsyncStorage.setItem('recipe-book/seeded', '1');
+    await storage.setItem('recipe-book/seeded', '1');
     await store.ensureSeeded();
     const legacy = (r: { id: string }) => r.id.startsWith('00000000-');
     const all = await store.getRecipes();
