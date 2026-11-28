@@ -218,6 +218,40 @@ describe('ensureSeeded', () => {
     await store.ensureSeeded(); // second launch
     expect(await store.getRecipes()).toHaveLength(remaining);
   });
+
+  it('seeds defaults added after an install that used the old one-shot flag', async () => {
+    const AsyncStorage = require('@react-native-async-storage/async-storage');
+    const storage = AsyncStorage.default ?? AsyncStorage;
+    const { DEFAULT_RECIPES } = require('@/lib/defaults');
+    await storage.setItem('recipe-book/seeded', '1');
+    await store.ensureSeeded();
+    const legacy = (r: { id: string }) => r.id.startsWith('00000000-');
+    const all = await store.getRecipes();
+    expect(all).toHaveLength(DEFAULT_RECIPES.filter((r: { id: string }) => !legacy(r)).length);
+    expect(all.some(legacy)).toBe(false);
+  });
+
+  it('deletes the retired placeholder samples, queueing the server delete', async () => {
+    const sampleId = '00000000-0000-4000-8000-000000000001';
+    await store.importRecipes([
+      { id: sampleId, name: 'Sample: Buttered Toast', ingredients: [] },
+      { id: '00000000-0000-4000-8000-000000000002', name: 'My salad', ingredients: [] },
+    ]);
+    await store.ensureSeeded();
+    expect(await store.getRecipe(sampleId)).toBeNull();
+    expect(await store.pendingDeletes()).toEqual([sampleId]);
+    // A renamed sample is the user's own recipe now, so it stays.
+    expect((await store.getRecipe('00000000-0000-4000-8000-000000000002'))?.name).toBe('My salad');
+  });
+
+  it('does not overwrite a default already present locally', async () => {
+    const { DEFAULT_RECIPES } = require('@/lib/defaults');
+    const id = DEFAULT_RECIPES[0].id;
+    await store.importRecipes([{ id, name: 'My edited copy', ingredients: [] }]);
+    await store.ensureSeeded();
+    expect((await store.getRecipe(id))?.name).toBe('My edited copy');
+    expect(await store.getRecipes()).toHaveLength(DEFAULT_RECIPES.length);
+  });
 });
 
 describe('deleteLocal', () => {
