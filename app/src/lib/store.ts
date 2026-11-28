@@ -42,10 +42,12 @@ const KEY = 'recipe-book/store';
 /** JSON array of default-recipe ids already seeded, so each seeds only once. */
 const SEEDED_KEY = 'recipe-book/seeded';
 /**
- * Ids of the placeholder samples that shipped when SEEDED_KEY was a plain
- * '1' flag; an install with that flag has already seen exactly these.
+ * Ids of the placeholder samples ("Sample: Buttered Toast", "Sample: Simple
+ * Salad") that shipped when SEEDED_KEY was a plain '1' flag; an install with
+ * that flag has already seen exactly these. They are retired: ensureSeeded
+ * deletes any still in the store.
  */
-const LEGACY_SEEDED_IDS = [
+const RETIRED_SAMPLE_IDS = [
   '00000000-0000-4000-8000-000000000001',
   '00000000-0000-4000-8000-000000000002',
 ];
@@ -208,7 +210,7 @@ export async function importRecipes(
 }
 
 /**
- * Seed bundled default recipes. Tracked per recipe id (not with a one-shot
+ * Seed bundled default recipes (and remove the retired placeholders). Tracked per recipe id (not with a one-shot
  * flag) so defaults added in a later app version still reach existing
  * installs, while a user who deletes a default never sees it reappear. A
  * default whose id is already in the store (e.g. synced down from another
@@ -218,7 +220,7 @@ export async function ensureSeeded(): Promise<void> {
   const raw = await AsyncStorage.getItem(SEEDED_KEY);
   let seeded: string[];
   if (raw === null) seeded = [];
-  else if (raw === '1') seeded = LEGACY_SEEDED_IDS; // pre-per-id flag
+  else if (raw === '1') seeded = RETIRED_SAMPLE_IDS; // pre-per-id flag
   else {
     try {
       const parsed = JSON.parse(raw);
@@ -228,6 +230,13 @@ export async function ensureSeeded(): Promise<void> {
     }
   }
   const store = await load();
+  // Retire the old placeholders, unless the user has renamed one (then it's
+  // theirs now). deleteLocal also queues the delete, so the server and other
+  // phones drop it on sync; a copy synced back down is caught next launch.
+  for (const id of RETIRED_SAMPLE_IDS) {
+    const sample = store.recipes.find((r) => r.id === id);
+    if (sample?.name.startsWith('Sample: ')) await deleteLocal(id);
+  }
   const present = new Set(store.recipes.map((r) => r.id));
   const fresh = DEFAULT_RECIPES.filter((r) => !seeded.includes(r.id) && !present.has(r.id));
   if (fresh.length > 0) await importRecipes(fresh);
